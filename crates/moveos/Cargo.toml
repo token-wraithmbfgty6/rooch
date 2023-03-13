@@ -9,6 +9,7 @@ edition = "2021"
 serde = { workspace = true }
 serde_bytes = { workspace = true }
 anyhow = { workspace = true }
+bcs = { workspace = true }
 
 move-binary-format = { workspace = true }
 move-bytecode-utils = { workspace = true }
@@ -22,3 +23,4 @@ move-vm-test-utils = { workspace = true }
 move-vm-types = { workspace = true }
 
 statedb = { workspace = true }
+framework = { workspace = true }
