@@ -43,3 +43,4 @@ rooch-common = { workspace = true }
 rooch-types = { workspace = true }
 rooch-executor = { workspace = true }
 rooch-sequencer = { workspace = true }
+rooch-proposer = { workspace = true }
