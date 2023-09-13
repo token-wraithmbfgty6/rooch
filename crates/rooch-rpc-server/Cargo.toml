@@ -61,3 +61,4 @@ rooch-proposer = { workspace = true }
 rooch-key = { workspace = true }
 rooch-store = { workspace = true }
 rooch-rpc-api = { workspace = true }
+rooch-relayer = { workspace = true }
