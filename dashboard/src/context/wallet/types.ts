@@ -3,7 +3,7 @@
 
 import MetaMaskSDK from '@metamask/sdk'
 
-import { ChainInfo } from '@rooch/sdk'
+import { ChainInfo } from '@roochnetwork/rooch-sdk'
 import { AccountDataType } from '../types'
 
 export type ETHValueType = {

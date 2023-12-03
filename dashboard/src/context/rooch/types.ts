@@ -1,11 +1,11 @@
 // Copyright (c) RoochNetwork
 // SPDX-License-Identifier: Apache-2.0
 
-import { JsonRpcProvider, Chain } from '@rooch/sdk'
+import { RoochClient, Chain } from '@roochnetwork/rooch-sdk'
 
 export type RoochProviderValueType = {
   loading: boolean
-  provider: JsonRpcProvider | null
+  provider: RoochClient | null
   addChina: (chain: Chain) => Promise<void>
   switchChina: (chain: Chain) => Promise<void>
   switchByChinaId: (chainId: string) => Promise<void>
