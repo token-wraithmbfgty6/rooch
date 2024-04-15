@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use criterion::{criterion_group, criterion_main};
-use rooch_benchmarks::helper::profiled;
-use rooch_benchmarks::tx::tx_exec_benchmark;
+
+use rooch_benchmarks::config::configure_criterion;
+use rooch_benchmarks::tx_exec::tx_exec_benchmark;
 
 criterion_group! {
     name = tx_exec_bench;
-    config = profiled(None);
+    config = configure_criterion(None);
     targets = tx_exec_benchmark
 }
 
