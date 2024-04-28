@@ -2,14 +2,26 @@
 # Copyright (c) RoochNetwork
 # SPDX-License-Identifier: Apache-2.0
 
-container_name="bitcoind"
+network="$BTC_NETWORK"
+btc_rpc_url="$BTC_RPC_URL"
+btc_rpc_username="$BTC_RPC_USERNAME"
+btc_rpc_password="$BTC_RPC_PASSWORD"
+container_name="bitcoind_regtest"
+
+if [ -z "$network" ]; then
+  # default
+  network="regtest"
+  btc_rpc_url="http://127.0.0.1:18443"
+  btc_rpc_username="roochuser"
+  btc_rpc_password="roochpass"
+fi
 
 ord() {
-  command ord --regtest --bitcoin-rpc-url http://127.0.0.1:18443 --bitcoin-rpc-username roochuser --bitcoin-rpc-password roochpass "$@"
+  command ord --${network} --bitcoin-rpc-url ${btc_rpc_url} --bitcoin-rpc-username ${btc_rpc_username} --bitcoin-rpc-password ${btc_rpc_password} "$@"
 }
 
 bitcoin-cli() {
-  command docker exec -it bitcoind bitcoin-cli -regtest "$@"
+  command docker exec -it ${container_name} bitcoin-cli -regtest "$@"
 }
 
 getBitcoinNode() {
@@ -18,28 +30,30 @@ getBitcoinNode() {
 }
 
 init() {
-  # check bitcoin env
-  container_id=$(getBitcoinNode)
-  if [ -n "$container_id" ]; then
-    echo "Bitcoin node is already running."
-  else
-    echo "Starting Bitcoin node..."
-    ./node/run_local_node_docker.sh
+  if [ "$network" == "regtest" ]; then
+    # check bitcoin env
+      container_id=$(getBitcoinNode)
+      if [ -n "$container_id" ]; then
+        echo "Bitcoin node is already running."
+      else
+        echo "Starting Bitcoin node..."
+        ./node/run_local_node_docker.sh
 
-  sleep 1
-
-  attempt=1
-  max_attempts=30
-  while [ $attempt -le $max_attempts ]; do
-    if docker inspect -f '{{.State.Running}}' $container_name 2>/dev/null | grep -q "true"; then
-      echo "Container $container_name is running."
-      break
-    else
-      echo "Attempt $attempt: Waiting for $container_name to start..."
       sleep 1
-      ((attempt++))
-    fi
-  done
+
+      attempt=1
+      max_attempts=30
+      while [ $attempt -le $max_attempts ]; do
+        if docker inspect -f '{{.State.Running}}' $container_name 2>/dev/null | grep -q "true"; then
+          echo "Container $container_name is running."
+          break
+        else
+          echo "Attempt $attempt: Waiting for $container_name to start..."
+          sleep 1
+          ((attempt++))
+        fi
+      done
+      fi
   fi
 
   # start ord server
@@ -84,19 +98,23 @@ init() {
   ord wallet inscriptions
 
   # Step 9: start rooch node
-  cargo run --package rooch --bin rooch server start --btc-rpc-url http://127.0.0.1:18443 --btc-rpc-username roochuser --btc-rpc-password roochpass --btc-start-block-height 0 --btc-network 4 --data-import-mode 10
+  cargo run --package rooch --bin rooch server start --btc-rpc-url ${btc_rpc_url} --btc-rpc-username ${btc_rpc_username} --btc-rpc-password ${btc_rpc_password} --btc-start-block-height 0 --btc-network 4 --data-import-mode 10
 }
 
 clean() {
-  # clean ord index
-  indexPath=$(ord index info 2>/dev/null | jq -r '.index_path')
-  if [ -n "$indexPath" ]; then
-    rm "$indexPath"
-  fi
+#  # clean ord index
+#  indexPath=$(ord index info 2>/dev/null | jq -r '.index_path')
+#  if [ -n "$indexPath" ]; then
+#    rm "$indexPath"
+#  fi
 
+  echo a
   # stop ord server
   lsof -ti:80 | xargs kill
 
+  lsof -ti:50051 | xargs kill
+
+  echo b
   # clean bitcoin docker
   container_id=$(getBitcoinNode)
   if [ -n "$container_id" ]; then
@@ -104,8 +122,11 @@ clean() {
     sleep 2
   fi
 
+  echo c
+
   # clean bitcoin data
-  rm -rf ~/.bitcoin
+  echo $HOME/regtest/.bitcoin
+#  rm -rf $HOME/regtest/.bitcoin
 
   # clean rooch data
   cargo run --package rooch --bin rooch server clean -n local
