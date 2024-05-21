@@ -17,6 +17,10 @@ export class MultiChainAddress implements bcs.Serializable {
     this.rawAddress = getAddressInfo(address).bytes
   }
 
+  getRawAddress(): Uint8Array {
+    return this.rawAddress
+  }
+
   toBytes(): Uint8Array {
     let bs = new bcs.BcsSerializer()
     this.serialize(bs)
