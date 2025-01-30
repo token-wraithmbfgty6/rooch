@@ -1,17 +1,11 @@
-
 import { useState } from 'react';
 import BigNumber from 'bignumber.js';
-import {
-  Args,
-  Transaction,
-} from '@roochnetwork/rooch-sdk';
-import {
-  SessionKeyGuard,
-  useSignAndExecuteTransaction,
-} from '@roochnetwork/rooch-sdk-kit';
+import { Args, Transaction } from '@roochnetwork/rooch-sdk';
+import { SessionKeyGuard, useSignAndExecuteTransaction } from '@roochnetwork/rooch-sdk-kit';
 
 import { LoadingButton } from '@mui/lab';
-import { Box ,
+import {
+  Box,
   Stack,
   Button,
   Dialog,
@@ -31,7 +25,7 @@ import { formatCoin } from 'src/utils/format-number';
 
 import { toast } from 'src/components/snackbar';
 
-import type { OwnerLiquidityItemType } from './owner-liquidity-row-item';
+import type { OwnerLiquidityItemType } from '../../hooks/use-owner-liquidity';
 
 // TODO: 计算收入
 export default function RemoveLiquidityModal({
