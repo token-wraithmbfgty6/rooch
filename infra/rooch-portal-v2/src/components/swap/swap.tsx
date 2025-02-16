@@ -17,7 +17,8 @@ import type { SwapProps } from './types';
 
 export default function Swap({
   loading,
-  coins,
+  availableFromCoins,
+  availableToCoins,
   fromCoin,
   toCoin,
   interactiveMode,
@@ -55,21 +56,21 @@ export default function Swap({
   onPropose,
 }: SwapProps) {
   const disabledCoins: string[] = useMemo(
-    () => [fromCoin?.coinType || '', toCoin?.coinType || ''],
-    [fromCoin?.coinType, toCoin?.coinType]
+    () => [fromCoin?.coin_type || '', toCoin?.coin_type || ''],
+    [fromCoin?.coin_type, toCoin?.coin_type]
   );
   const { memPool } = useNetworkVariable('gasMarket');
 
   const showDetails = useMemo(
     () =>
       !!(
-        fromCoin?.coinType &&
+        fromCoin?.coin_type &&
         fromCoin?.amount &&
-        toCoin?.coinType &&
+        toCoin?.coin_type &&
         toCoin?.amount &&
         interactiveMode
       ),
-    [fromCoin?.coinType, fromCoin?.amount, toCoin?.coinType, toCoin?.amount, interactiveMode]
+    [fromCoin?.coin_type, fromCoin?.amount, toCoin?.coin_type, toCoin?.amount, interactiveMode]
   );
 
   const proposeButtonContent: { text: string; disabled?: boolean } = useMemo(() => {
@@ -80,7 +81,7 @@ export default function Swap({
       };
     }
 
-    if ((fromCoin?.amount || 0) > (fromCoin?.balance || 0)) {
+    if ((Number(fromCoin?.amount) || 0) > (Number(fromCoin?.balance) || 0)) {
       return {
         text: 'Insufficient balance',
         disabled: true,
@@ -105,15 +106,26 @@ export default function Swap({
     };
   }, [validationError, fromCoin?.amount, fromCoin?.balance, slippagePercent, showDetails]);
 
-  const sortedBalanceCoins = useMemo(
+  const sortedBalanceAvailableFromCoins = useMemo(
     () =>
-      coins.sort((a, b) => {
-        if (a.balance === 0n) {
+      availableFromCoins.sort((a, b) => {
+        if (Number(a.balance) === 0) {
           return 1;
         }
         return -1;
       }),
-    [coins]
+    [availableFromCoins]
+  );
+
+  const sortedBalanceAvailableToCoins = useMemo(
+    () =>
+      availableToCoins.sort((a, b) => {
+        if (Number(a.balance) === 0) {
+          return 1;
+        }
+        return -1;
+      }),
+    [availableToCoins]
   );
 
   return (
@@ -138,12 +150,13 @@ export default function Swap({
           <SwapCoinInput
             hiddenValue={hiddenValue}
             fixedSwap={fixedSwap}
-            coins={coins}
+            coins={sortedBalanceAvailableFromCoins}
             coin={fromCoin}
             type="from"
             interactiveMode={interactiveMode}
             disabledCoins={disabledCoins}
             onChange={(coin, source) => {
+              console.log('🚀 ~ swap.tsx:159 ~ coin:', coin);
               onSwap({
                 fromCoin: coin,
                 toCoin,
@@ -155,7 +168,7 @@ export default function Swap({
           <SwapCoinInput
             hiddenValue={hiddenValue}
             fixedSwap={fixedSwap}
-            coins={sortedBalanceCoins}
+            coins={sortedBalanceAvailableToCoins}
             coin={toCoin}
             type="to"
             easyMode={easyMode}

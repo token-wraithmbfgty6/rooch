@@ -48,7 +48,8 @@ export default function SwapDetails({
   onVersionChange,
 }: Omit<
   SwapProps,
-  | 'coins'
+  | 'availableFromCoins'
+  | 'availableToCoins'
   | 'onSlippageChange'
   | 'onCurveTypeChange'
   | 'onVersionChange'
