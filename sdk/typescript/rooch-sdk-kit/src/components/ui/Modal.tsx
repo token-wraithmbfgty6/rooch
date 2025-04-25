@@ -42,6 +42,7 @@ export function Modal({ trigger, children, open, defaultOpen, onOpenChange }: Mo
         <StyleMarker>
           <Dialog.Overlay className={styles.overlay}>
             <Dialog.Content className={styles.content} aria-describedby={undefined}>
+              <Dialog.Title />
               <ProgressProvider>{children}</ProgressProvider>
               <Dialog.Close className={styles.closeButtonContainer} asChild>
                 <IconButton type="button" aria-label="Close">
