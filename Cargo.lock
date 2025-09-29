@@ -3011,9 +3011,9 @@ dependencies = [
 
 [[package]]
 name = "dashmap"
-version = "6.0.1"
+version = "6.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "804c8821570c3f8b70230c2ba75ffa5c0f9a4189b9a432b6656c536712acae28"
+checksum = "5041cc499144891f3790297212f32a74fb938e5136a14943f338ef9e0ae276cf"
 dependencies = [
  "cfg-if",
  "crossbeam-utils",
@@ -5872,7 +5872,7 @@ dependencies = [
  "clap 4.5.17",
  "crossbeam-channel",
  "crossbeam-utils",
- "dashmap 6.0.1",
+ "dashmap 6.1.0",
  "env_logger",
  "indexmap 2.11.4",
  "is-terminal",
@@ -6872,7 +6872,7 @@ dependencies = [
  "async-trait",
  "axum",
  "axum-server",
- "dashmap 6.0.1",
+ "dashmap 6.1.0",
  "futures",
  "once_cell",
  "parking_lot 0.12.4",
@@ -11045,7 +11045,7 @@ dependencies = [
  "bitcoin-client",
  "bitcoincore-rpc",
  "coerce",
- "dashmap 6.0.1",
+ "dashmap 6.1.0",
  "futures",
  "hex",
  "http 1.1.0",
