@@ -2108,7 +2108,7 @@ version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3362992a0d9f1dd7c3d0e89e0ab2bb540b7a95fea8cd798090e758fda2899b5e"
 dependencies = [
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "serde 1.0.224",
 ]
 
@@ -2117,6 +2117,17 @@ name = "codespan-reporting"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3538270d33cc669650c4b093848450d380def10c331d38c768e34cac80576e6e"
+dependencies = [
+ "serde 1.0.224",
+ "termcolor",
+ "unicode-width",
+]
+
+[[package]]
+name = "codespan-reporting"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ba7a06c0b31fff5ff2e1e7d37dbf940864e2a974b336e1a2938d10af6e8fb283"
 dependencies = [
  "serde 1.0.224",
  "termcolor",
@@ -4587,7 +4598,7 @@ version = "0.11.0"
 dependencies = [
  "anyhow 1.0.95",
  "bcs",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "framework-types",
  "itertools 0.13.0",
  "move-binary-format",
@@ -7014,7 +7025,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
  "bcs",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "heck 0.3.3",
  "log",
@@ -7109,7 +7120,7 @@ dependencies = [
  "anyhow 1.0.95",
  "bcs",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "colored",
  "datatest-stable 0.1.3",
  "difference",
@@ -7166,7 +7177,7 @@ dependencies = [
  "anyhow 1.0.95",
  "bcs",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "hex",
  "move-binary-format",
@@ -7192,7 +7203,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
  "clap 3.2.25",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "datatest-stable 0.1.3",
  "ethnum",
  "move-model",
@@ -7265,7 +7276,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
  "codespan",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "itertools 0.10.5",
  "log",
@@ -7285,7 +7296,7 @@ name = "move-errmapgen"
 version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "move-command-line-common",
  "move-core-types",
@@ -7324,7 +7335,7 @@ name = "move-ir-to-bytecode"
 version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "log",
  "move-binary-format",
  "move-bytecode-source-map",
@@ -7366,7 +7377,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
  "codespan",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "internment",
  "itertools 0.10.5",
@@ -7430,7 +7441,7 @@ dependencies = [
  "anyhow 1.0.95",
  "atty",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "log",
  "move-abigen",
@@ -7457,7 +7468,7 @@ dependencies = [
  "anyhow 1.0.95",
  "async-trait",
  "codespan",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "futures",
  "itertools 0.10.5",
  "log",
@@ -7504,7 +7515,7 @@ name = "move-stackless-bytecode"
 version = "0.1.0"
 dependencies = [
  "anyhow 1.0.95",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "ethnum",
  "im",
@@ -7587,7 +7598,7 @@ dependencies = [
  "atty",
  "clap 4.5.17",
  "codespan",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "datatest-stable 0.1.3",
  "ethnum",
  "evm",
@@ -7644,7 +7655,7 @@ dependencies = [
  "anyhow 1.0.95",
  "better_any",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.11.1",
  "colored",
  "datatest-stable 0.1.3",
  "difference",
@@ -7724,7 +7735,7 @@ dependencies = [
  "anyhow 1.0.95",
  "clap 4.5.17",
  "codespan",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "itertools 0.13.0",
  "move-binary-format",
  "move-bytecode-source-map",
@@ -7927,7 +7938,7 @@ version = "0.11.0"
 dependencies = [
  "anyhow 1.0.95",
  "bcs",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "itertools 0.13.0",
  "move-binary-format",
  "move-command-line-common",
@@ -10295,7 +10306,7 @@ dependencies = [
  "bitcoin-client",
  "ciborium",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "coerce",
  "csv",
  "datatest-stable 0.1.1",
@@ -10716,7 +10727,7 @@ dependencies = [
  "anyhow 1.0.95",
  "bcs",
  "clap 4.5.17",
- "codespan-reporting",
+ "codespan-reporting 0.13.0",
  "datatest-stable 0.1.3",
  "move-binary-format",
  "move-command-line-common",
